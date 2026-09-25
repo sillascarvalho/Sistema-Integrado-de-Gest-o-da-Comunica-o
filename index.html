@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SIGCOM - Sistema Integrado de Gestão da Comunicação">
+    <title>SIGCOM | Gestão da Comunicação</title>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section class="login-page" id="loginPage" aria-labelledby="loginTitle">
+        <div class="login-brand">
+            <div class="login-brand-content">
+                <span class="brand-badge"><i class="fa-solid fa-shield-halved"></i> Ambiente institucional</span>
+                <h1>Comunicação pública<br>organizada em um só lugar.</h1>
+                <p>Gerencie ofícios, agenda, coberturas, equipes e demandas das secretarias com mais controle e agilidade.</p>
+                <div class="brand-features">
+                    <span><i class="fa-solid fa-circle-check"></i> Gestão centralizada</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Acompanhamento em tempo real</span>
+                    <span><i class="fa-solid fa-circle-check"></i> Relatórios gerenciais</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="login-panel">
+            <form class="login-card" id="loginForm" novalidate>
+                <div class="login-logo" aria-hidden="true">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="login-heading">
+                    <span>SIGCOM</span>
+                    <h2 id="loginTitle">Acesse sua conta</h2>
+                    <p>Informe seus dados para continuar.</p>
+                </div>
+
+                <label class="form-field" for="loginUser">
+                    <span>Usuário</span>
+                    <div class="input-wrap">
+                        <i class="fa-regular fa-user"></i>
+                        <input id="loginUser" name="username" type="text" autocomplete="username" placeholder="Digite seu usuário" required>
+                    </div>
+                    <small class="field-error" id="userError"></small>
+                </label>
+
+                <label class="form-field" for="loginPassword">
+                    <span>Senha</span>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Digite sua senha" required>
+                        <button class="password-toggle" id="passwordToggle" type="button" aria-label="Mostrar senha" title="Mostrar senha">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <small class="field-error" id="passwordError"></small>
+                </label>
+
+                <div class="login-options">
+                    <label class="checkbox-label">
+                        <input id="rememberUser" type="checkbox">
+                        <span>Lembrar usuário</span>
+                    </label>
+                    <button class="link-button" id="forgotPassword" type="button">Esqueci minha senha</button>
+                </div>
+
+                <button class="primary-button login-button" type="submit">
+                    <span>Entrar no sistema</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="login-support"><i class="fa-solid fa-headset"></i> Problemas de acesso? Procure o administrador do sistema.</p>
+            </form>
+        </div>
+    </section>
+
+    <div class="app-shell hidden" id="appShell">
+        <div class="mobile-overlay" id="mobileOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-mark"><i class="fa-solid fa-building-columns"></i></div>
+                <div>
+                    <strong>SIGCOM</strong>
+                    <small>Gestão da Comunicação</small>
+                </div>
+                <button class="icon-button close-sidebar" id="closeSidebar" type="button" aria-label="Fechar menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Navegação principal">
+                <button class="nav-item active" type="button" data-section="dashboard">
+                    <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
+                </button>
+                <button class="nav-item" type="button" data-section="oficios">
+                    <i class="fa-solid fa-file-lines"></i><span>Ofícios</span><span class="nav-count" id="navOfficeCount">0</span>
+                </button>
+                <button class="nav-item" type="button" data-section="agenda">
+                    <i class="fa-solid fa-calendar-days"></i><span>Agenda</span>
+                </button>
+                <button class="nav-item" type="button" data-section="equipe">
+                    <i class="fa-solid fa-users"></i><span>Equipe</span>
+                </button>
+                <button class="nav-item" id="usersNavItem" type="button" data-section="usuarios">
+                    <i class="fa-solid fa-user-shield"></i><span>Usuários</span><span class="nav-count" id="navUserCount">0</span>
+                </button>
+                <button class="nav-item" type="button" data-section="secretarias">
+                    <i class="fa-solid fa-building"></i><span>Secretarias</span>
+                </button>
+                <button class="nav-item" type="button" data-section="relatorios">
+                    <i class="fa-solid fa-chart-pie"></i><span>Relatórios</span>
+                </button>
+                <button class="nav-item" type="button" data-section="configuracoes">
+                    <i class="fa-solid fa-gear"></i><span>Configurações</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-mini-avatar">AR</div>
+                <div class="sidebar-user-info">
+                    <strong id="sidebarUserName">Administrador</strong>
+                    <small id="sidebarUserRole">Administrador</small>
+                </div>
+                <button class="icon-button" id="logoutButton" type="button" aria-label="Sair do sistema" title="Sair">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Abrir menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div>
+                        <h1 id="pageTitle">Dashboard</h1>
+                        <p id="pageSubtitle">Visão geral da Assessoria de Comunicação</p>
+                    </div>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-button notification-button" id="notificationButton" type="button" aria-label="Notificações">
+                        <i class="fa-regular fa-bell"></i><span class="notification-dot"></span>
+                    </button>
+                    <button class="primary-button" id="mainActionButton" type="button">
+                        <i class="fa-solid fa-plus"></i><span>Novo Ofício</span>
+                    </button>
+                </div>
+            </header>
+
+            <section class="page-section active" id="dashboardSection" data-page="dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow" id="currentDateLabel"></span>
+                        <h2>Olá, <span id="welcomeUserName">Administrador</span>!</h2>
+                        <p>Acompanhe as principais demandas e compromissos da comunicação municipal.</p>
+                    </div>
+                    <div class="welcome-icon"><i class="fa-solid fa-bullhorn"></i></div>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card stat-blue">
+                        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+                        <div><span>Ofícios cadastrados</span><strong id="totalOffices">0</strong><small id="officePendingLabel">0 pendentes</small></div>
+                    </article>
+                    <article class="stat-card stat-purple">
+                        <div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div><span>Eventos agendados</span><strong id="totalEvents">0</strong><small id="eventTodayLabel">0 para hoje</small></div>
+                    </article>
+                    <article class="stat-card stat-orange">
+                        <div class="stat-icon"><i class="fa-solid fa-camera"></i></div>
+                        <div><span>Coberturas</span><strong id="totalCoverages">0</strong><small>Demandas em andamento</small></div>
+                    </article>
+                    <article class="stat-card stat-green">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <div><span>Concluídos</span><strong id="totalCompleted">0</strong><small id="completionLabel">0% dos ofícios</small></div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="panel events-panel">
+                        <div class="panel-header">
+                            <div><h3>Próximos eventos</h3><p>Agenda de compromissos e coberturas</p></div>
+                            <button class="text-button" type="button" data-go-to="agenda">Ver agenda <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="table-responsive">
+                            <table>
+                                <thead><tr><th>Data</th><th>Hora</th><th>Secretaria</th><th>Evento</th><th>Status</th></tr></thead>
+                                <tbody id="dashboardEventsTable"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel daily-agenda-panel">
+                        <div class="panel-header"><div><h3>Agenda do dia</h3><p id="todayDateLabel"></p></div></div>
+                        <div class="daily-agenda-list" id="dailyAgendaList"></div>
+                    </article>
+                </div>
+
+                <div class="dashboard-grid secondary-grid">
+                    <article class="panel">
+                        <div class="panel-header"><div><h3>Ofícios recentes</h3><p>Últimas solicitações registradas</p></div><button class="text-button" type="button" data-go-to="oficios">Ver todos</button></div>
+                        <div class="recent-list" id="recentOfficesList"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-header"><div><h3>Distribuição por status</h3><p>Situação atual dos ofícios</p></div></div>
+                        <div class="status-summary" id="statusSummary"></div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="page-section" id="oficiosSection" data-page="oficios">
+                <div class="toolbar panel">
+                    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="officeSearch" type="search" placeholder="Pesquisar por número, assunto ou secretaria"></div>
+                    <select id="officeStatusFilter" aria-label="Filtrar por status">
+                        <option value="todos">Todos os status</option><option value="Pendente">Pendente</option><option value="Em andamento">Em andamento</option><option value="Concluído">Concluído</option>
+                    </select>
+                    <button class="secondary-button" id="exportOfficesButton" type="button"><i class="fa-solid fa-file-export"></i> Exportar CSV</button>
+                </div>
+                <article class="panel">
+                    <div class="panel-header"><div><h3>Controle de ofícios</h3><p id="officeResultsCount">0 registros encontrados</p></div></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Número</th><th>Data</th><th>Secretaria</th><th>Assunto</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Ações</th></tr></thead>
+                            <tbody id="officesTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="page-section" id="agendaSection" data-page="agenda">
+                <div class="agenda-layout">
+                    <article class="panel calendar-panel">
+                        <div class="calendar-header">
+                            <button class="icon-button" id="previousMonth" type="button" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                            <h3 id="calendarMonthTitle"></h3>
+                            <button class="icon-button" id="nextMonth" type="button" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-weekdays"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </article>
+                    <article class="panel selected-day-panel">
+                        <div class="panel-header"><div><h3 id="selectedDayTitle">Eventos</h3><p id="selectedDaySubtitle">Selecione uma data no calendário</p></div></div>
+                        <div class="selected-events" id="selectedEventsList"></div>
+                    </article>
+                </div>
+                <article class="panel agenda-table-panel">
+                    <div class="panel-header"><div><h3>Todos os eventos</h3><p>Compromissos cadastrados na agenda</p></div></div>
+                    <div class="table-responsive">
+                        <table><thead><tr><th>Data</th><th>Hora</th><th>Evento</th><th>Secretaria</th><th>Local</th><th>Responsável</th><th>Status</th><th>Anexos</th><th>Ações</th></tr></thead><tbody id="eventsTable"></tbody></table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="page-section" id="equipeSection" data-page="equipe">
+                <div class="team-grid" id="teamGrid"></div>
+            </section>
+
+
+            <section class="page-section" id="usuariosSection" data-page="usuarios">
+                <div class="user-summary-grid">
+                    <article class="panel user-summary-card">
+                        <div class="user-summary-icon"><i class="fa-solid fa-users"></i></div>
+                        <div><span>Total de usuários</span><strong id="userTotalCount">0</strong></div>
+                    </article>
+                    <article class="panel user-summary-card">
+                        <div class="user-summary-icon success"><i class="fa-solid fa-user-check"></i></div>
+                        <div><span>Usuários ativos</span><strong id="userActiveCount">0</strong></div>
+                    </article>
+                    <article class="panel user-summary-card">
+                        <div class="user-summary-icon purple"><i class="fa-solid fa-user-shield"></i></div>
+                        <div><span>Administradores</span><strong id="userAdminCount">0</strong></div>
+                    </article>
+                </div>
+
+                <div class="toolbar panel users-toolbar">
+                    <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="userSearch" type="search" placeholder="Pesquisar por nome, usuário ou e-mail"></div>
+                    <select id="userRoleFilter" aria-label="Filtrar por nível de acesso">
+                        <option value="todos">Todos os níveis</option>
+                        <option value="Administrador">Administrador</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Consulta">Consulta</option>
+                    </select>
+                    <select id="userStatusFilter" aria-label="Filtrar por status">
+                        <option value="todos">Todos os status</option>
+                        <option value="Ativo">Ativo</option>
+                        <option value="Inativo">Inativo</option>
+                    </select>
+                </div>
+
+                <article class="panel">
+                    <div class="panel-header"><div><h3>Controle de acessos</h3><p id="userResultsCount">0 usuários encontrados</p></div></div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Usuário</th><th>Login</th><th>E-mail</th><th>Nível de acesso</th><th>Status</th><th>Último acesso</th><th>Ações</th></tr></thead>
+                            <tbody id="usersTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <section class="page-section" id="secretariasSection" data-page="secretarias">
+                <div class="secretary-grid" id="secretaryGrid"></div>
+            </section>
+
+            <section class="page-section" id="relatoriosSection" data-page="relatorios">
+                <div class="panel report-actions print-hidden">
+                    <div>
+                        <span class="eyebrow">Relatório gerencial</span>
+                        <h3>Visão consolidada do SIGCOM</h3>
+                        <p>Imprima o relatório atual ou escolha “Salvar como PDF” na janela de impressão.</p>
+                    </div>
+                    <button class="primary-button" id="printReportsButton" type="button">
+                        <i class="fa-solid fa-print"></i><span>Imprimir / Salvar PDF</span>
+                    </button>
+                </div>
+
+                <div class="printable-report" id="printableReport">
+                    <header class="print-report-header">
+                        <div class="print-report-brand">
+                            <div class="print-report-logo"><i class="fa-solid fa-building-columns"></i></div>
+                            <div>
+                                <strong>SIGCOM</strong>
+                                <span>Sistema Integrado de Gestão da Comunicação</span>
+                            </div>
+                        </div>
+                        <div class="print-report-title">
+                            <h2>Relatório Gerencial</h2>
+                            <p>Assessoria de Comunicação — Prefeitura Municipal</p>
+                        </div>
+                        <div class="print-report-meta">
+                            <span><strong>Gerado em:</strong> <span id="reportGeneratedAt">—</span></span>
+                            <span><strong>Responsável:</strong> <span id="reportGeneratedBy">—</span></span>
+                        </div>
+                    </header>
+
+                    <div class="report-grid">
+                        <article class="panel report-card"><div class="report-icon"><i class="fa-solid fa-file-circle-check"></i></div><h3>Eficiência dos ofícios</h3><strong id="reportCompletionRate">0%</strong><p>Percentual de demandas concluídas.</p><div class="progress-track"><span id="reportCompletionBar"></span></div></article>
+                        <article class="panel report-card"><div class="report-icon"><i class="fa-solid fa-clock"></i></div><h3>Demandas em aberto</h3><strong id="reportOpenCount">0</strong><p>Ofícios pendentes ou em andamento.</p></article>
+                        <article class="panel report-card"><div class="report-icon"><i class="fa-solid fa-calendar-check"></i></div><h3>Eventos do mês</h3><strong id="reportMonthlyEvents">0</strong><p>Compromissos no mês selecionado.</p></article>
+                    </div>
+
+                    <div class="report-detail-grid">
+                        <article class="panel report-table-card">
+                            <div class="panel-header"><div><h3>Resumo por status</h3><p>Distribuição atual dos ofícios</p></div></div>
+                            <div class="table-responsive">
+                                <table class="report-status-table">
+                                    <thead><tr><th>Status</th><th>Quantidade</th><th>Percentual</th></tr></thead>
+                                    <tbody id="reportStatusTable"></tbody>
+                                </table>
+                            </div>
+                        </article>
+                        <article class="panel report-summary-card">
+                            <div class="panel-header"><div><h3>Resumo do sistema</h3><p>Totais consolidados na data de emissão</p></div></div>
+                            <div class="report-summary-list" id="reportSystemSummary"></div>
+                        </article>
+                    </div>
+
+                    <article class="panel report-secretary-card"><div class="panel-header"><div><h3>Demandas por secretaria</h3><p>Volume de ofícios cadastrados por órgão</p></div></div><div class="bars-chart" id="secretaryBars"></div></article>
+
+                    <footer class="print-report-footer">
+                        <span>Documento gerado automaticamente pelo SIGCOM.</span>
+                        <span>Uso institucional</span>
+                    </footer>
+                </div>
+            </section>
+
+            <section class="page-section" id="configuracoesSection" data-page="configuracoes">
+                <div class="settings-grid">
+                    <form class="panel settings-card" id="profileForm">
+                        <div class="panel-header"><div><h3>Perfil do usuário</h3><p>Atualize as informações exibidas no sistema</p></div></div>
+                        <label class="form-field"><span>Nome completo</span><input id="profileName" type="text" required></label>
+                        <label class="form-field"><span>E-mail institucional</span><input id="profileEmail" type="email" required></label>
+                        <label class="form-field"><span>Cargo</span><input id="profileRole" type="text" required></label>
+                        <button class="primary-button" type="submit">Salvar alterações</button>
+                    </form>
+                    <form class="panel settings-card" id="passwordForm">
+                        <div class="panel-header"><div><h3>Alterar minha senha</h3><p>Defina uma nova senha para o usuário conectado</p></div></div>
+                        <label class="form-field"><span>Senha atual</span><input id="currentPassword" type="password" autocomplete="current-password" required></label>
+                        <label class="form-field"><span>Nova senha</span><input id="newPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+                        <label class="form-field"><span>Confirmar nova senha</span><input id="confirmPassword" type="password" autocomplete="new-password" minlength="6" required></label>
+                        <button class="primary-button" type="submit">Atualizar senha</button>
+                    </form>
+                </div>
+                <article class="panel danger-zone"><div><h3>Restaurar dados de demonstração</h3><p>Apaga alterações locais e recupera os dados iniciais do sistema.</p></div><button class="danger-button" id="resetDataButton" type="button"><i class="fa-solid fa-rotate-left"></i> Restaurar dados</button></article>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop" role="presentation">
+        <div class="modal" id="formModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><span class="eyebrow" id="modalEyebrow">Novo registro</span><h2 id="modalTitle">Cadastrar</h2></div><button class="icon-button" id="closeModal" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
+            <form id="modalForm"><div class="modal-body" id="modalBody"></div><div class="modal-footer" id="modalFooter"><button class="secondary-button" id="cancelModal" type="button">Cancelar</button><button class="primary-button" id="modalSaveButton" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div></form>
+        </div>
+    </div>
+
+    <div class="confirm-backdrop hidden" id="confirmBackdrop" role="presentation">
+        <div class="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+            <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 id="confirmTitle">Confirmar ação</h3><p id="confirmMessage"></p>
+            <div class="confirm-actions"><button class="secondary-button" id="confirmCancel" type="button">Cancelar</button><button class="danger-button" id="confirmAccept" type="button">Confirmar</button></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
